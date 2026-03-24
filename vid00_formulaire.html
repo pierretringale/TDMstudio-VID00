@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VID_00 — Nouveau programme · TDM studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Source+Sans+3:wght@300;400;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --encre:       #1C1C1C;
+      --orange:      #C4521A;
+      --fond-chaud:  #FBF9F7;
+      --separateur:  #EEE8E2;
+      --blanc:       #FFFFFF;
+      --gris-texte:  #AAAAAA;
+      --gris-leger:  #F5F0EC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--fond-chaud);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 300;
+      color: var(--encre);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+
+    .card {
+      background: var(--blanc);
+      width: 100%;
+      max-width: 640px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+    }
+
+    /* HEADER */
+    .header {
+      padding: 28px 36px 24px;
+      border-bottom: 3px solid var(--orange);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .brand-name {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .brand-name .tdm {
+      font-family: 'Spectral', serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--encre);
+    }
+
+    .brand-name .studio {
+      font-family: 'Spectral', serif;
+      font-weight: 300;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      text-transform: lowercase;
+      color: var(--orange);
+    }
+
+    .doc-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* META BANDE */
+    .meta {
+      background: var(--fond-chaud);
+      padding: 10px 36px;
+      border-bottom: 1px solid var(--separateur);
+      display: flex;
+      gap: 24px;
+    }
+
+    .meta span {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--gris-texte);
+      text-transform: uppercase;
+    }
+
+    /* BODY */
+    .body {
+      padding: 32px 36px 36px;
+    }
+
+    .section-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 7px;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gris-texte);
+      margin-bottom: 6px;
+    }
+
+    label .required {
+      color: var(--orange);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--encre);
+      background: var(--blanc);
+      border: 1px solid var(--separateur);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--orange);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.6;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23AAAAAA' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    select option[value=""] {
+      color: var(--gris-texte);
+    }
+
+    /* Champ durée inline */
+    .field-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .field-inline input {
+      width: 100px;
+    }
+
+    .field-inline .unit {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--gris-texte);
+      text-transform: uppercase;
+    }
+
+    /* Upload PDF */
+    .upload-zone {
+      border: 1.5px dashed var(--separateur);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag-over {
+      border-color: var(--orange);
+      background: #fff9f7;
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .upload-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--encre);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .upload-sublabel {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      color: var(--gris-texte);
+      text-transform: uppercase;
+    }
+
+    .file-selected {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--fond-chaud);
+      padding: 8px 12px;
+      margin-top: 10px;
+      border: 1px solid var(--separateur);
+    }
+
+    .file-selected .file-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--encre);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-selected .file-remove {
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--gris-texte);
+      padding: 0 4px;
+      background: none;
+      border: none;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    .file-selected .file-remove:hover {
+      color: var(--orange);
+    }
+
+    /* Séparateur */
+    .sep {
+      height: 1px;
+      background: var(--separateur);
+      margin: 28px 0;
+    }
+
+    /* Bouton submit */
+    .btn-submit {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--encre);
+      color: var(--blanc);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--orange);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .progress-wrap.visible { display: block; }
+
+    .progress-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--gris-texte);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: var(--separateur);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 3px;
+      background: var(--orange);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    /* Toast */
+    .toast {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .toast.success {
+      display: block;
+      background: var(--fond-chaud);
+      border-left: 3px solid var(--orange);
+      color: var(--encre);
+    }
+
+    .toast.error {
+      display: block;
+      background: #fff5f5;
+      border-left: 3px solid #c0392b;
+      color: #c0392b;
+    }
+
+    .toast strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--encre);
+      padding: 14px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer .brand-name .tdm { color: var(--blanc); font-size: 14px; }
+    .footer .brand-name .studio { font-size: 9px; }
+
+    .footer-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      color: #666;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-name">
+      <span class="tdm">TDM</span><span class="studio">studio</span>
+    </div>
+    <div class="doc-label">
+      Nouveau programme<br>
+      VID_00 · Outil interne
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="meta">
+    <span id="meta-date">Chargement…</span>
+    <span>Workflow · VID_00 → VID_01</span>
+    <span>Supabase · programmes_pedagogiques</span>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="section-title">Programme pédagogique</div>
+
+    <!-- ORGANISME -->
+    <div class="field">
+      <label>Organisme client <span class="required">*</span></label>
+      <select id="organisme_id" required>
+        <option value="">Chargement…</option>
+      </select>
+    </div>
+
+    <!-- TITRE -->
+    <div class="field">
+      <label>Titre du programme <span class="required">*</span></label>
+      <input type="text" id="titre" placeholder="Ex : Mesure inVivo — Audioprothèse" required>
+    </div>
+
+    <!-- OBJECTIFS -->
+    <div class="field">
+      <label>Objectifs pédagogiques <span class="required">*</span></label>
+      <textarea id="objectifs" placeholder="Décrire les objectifs de la formation…" required></textarea>
+    </div>
+
+    <!-- DURÉE -->
+    <div class="field">
+      <label>Durée totale cible</label>
+      <div class="field-inline">
+        <input type="number" id="duree" placeholder="180" min="1" max="999">
+        <span class="unit">minutes</span>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="section-title">Programme PDF</div>
+
+    <!-- UPLOAD -->
+    <div class="field">
+      <label>Document programme <span class="required">*</span></label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="pdfFile" accept="application/pdf" required>
+        <span class="upload-icon">📄</span>
+        <span class="upload-label">Déposer le PDF ou cliquer pour sélectionner</span>
+        <span class="upload-sublabel">PDF · 32 MB max · 100 pages max</span>
+      </div>
+      <div class="file-selected" id="fileSelected" style="display:none">
+        <span class="file-name" id="fileName"></span>
+        <button class="file-remove" id="fileRemove" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- SUBMIT -->
+    <button class="btn-submit" id="btnSubmit" type="button" disabled>
+      <span id="btnLabel">Envoyer le programme → VID_01</span>
+    </button>
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label">
+        <span id="progressLabel">Upload PDF…</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="brand-name">
+      <span class="tdm">TDM</span><span class="studio">studio</span>
+    </div>
+    <div class="footer-meta">Productions audiovisuelles</div>
+  </div>
+
+</div><!-- /card -->
+
+<script>
+  // ─────────────────────────────────────────
+  // CONFIG SUPABASE
+  // ─────────────────────────────────────────
+  const SUPABASE_URL  = 'https://eqlofgcravaihvfaysdb.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxbG9mZ2NyYXZhaWh2ZmF5c2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA5MzMyODIsImV4cCI6MjA4NjUwOTI4Mn0.rOG3bc5V-oo5BfMskHduohT1GOzyEi_Kf_UJSR18gRo';
+  const BUCKET        = 'programmes-pdf';
+
+  const headers = {
+    'apikey': SUPABASE_ANON,
+    'Authorization': `Bearer ${SUPABASE_ANON}`,
+    'Content-Type': 'application/json'
+  };
+
+  // ─────────────────────────────────────────
+  // META DATE
+  // ─────────────────────────────────────────
+  const now = new Date();
+  document.getElementById('meta-date').textContent =
+    now.toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+  // ─────────────────────────────────────────
+  // CHARGEMENT ORGANISMES
+  // ─────────────────────────────────────────
+  async function loadOrganismes() {
+    const sel = document.getElementById('organisme_id');
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/organismes?select=id,nom&order=nom`, { headers });
+      const data = await res.json();
+      sel.innerHTML = '<option value="">— Sélectionner un organisme —</option>';
+      if (data && data.length > 0) {
+        data.forEach(o => {
+          const opt = document.createElement('option');
+          opt.value = o.id;
+          opt.textContent = o.nom;
+          sel.appendChild(opt);
+        });
+      } else {
+        sel.innerHTML = '<option value="">Aucun organisme en DB</option>';
+      }
+    } catch (e) {
+      sel.innerHTML = '<option value="">Erreur chargement — vérifier connexion</option>';
+      console.error(e);
+    }
+  }
+
+  loadOrganismes();
+
+  // ─────────────────────────────────────────
+  // UPLOAD ZONE — DRAG & DROP
+  // ─────────────────────────────────────────
+  const zone    = document.getElementById('uploadZone');
+  const fileInput = document.getElementById('pdfFile');
+  const fileSelected = document.getElementById('fileSelected');
+  const fileName = document.getElementById('fileName');
+  const fileRemove = document.getElementById('fileRemove');
+
+  let selectedFile = null;
+
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    const f = e.dataTransfer.files[0];
+    if (f && f.type === 'application/pdf') setFile(f);
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) setFile(fileInput.files[0]);
+  });
+
+  function setFile(f) {
+    selectedFile = f;
+    zone.style.display = 'none';
+    fileSelected.style.display = 'flex';
+    fileName.textContent = f.name + ' · ' + (f.size / 1024 / 1024).toFixed(1) + ' MB';
+    checkForm();
+  }
+
+  fileRemove.addEventListener('click', () => {
+    selectedFile = null;
+    fileInput.value = '';
+    zone.style.display = 'block';
+    fileSelected.style.display = 'none';
+    checkForm();
+  });
+
+  // ─────────────────────────────────────────
+  // VALIDATION FORMULAIRE
+  // ─────────────────────────────────────────
+  function checkForm() {
+    const ok = document.getElementById('organisme_id').value
+            && document.getElementById('titre').value.trim()
+            && document.getElementById('objectifs').value.trim()
+            && selectedFile;
+    document.getElementById('btnSubmit').disabled = !ok;
+  }
+
+  ['organisme_id', 'titre', 'objectifs', 'duree'].forEach(id => {
+    document.getElementById(id).addEventListener('input', checkForm);
+  });
+
+  // ─────────────────────────────────────────
+  // SUBMIT
+  // ─────────────────────────────────────────
+  document.getElementById('btnSubmit').addEventListener('click', async () => {
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+
+    const organisme_id       = document.getElementById('organisme_id').value;
+    const titre              = document.getElementById('titre').value.trim();
+    const objectifs          = document.getElementById('objectifs').value.trim();
+    const duree_totale_cible = parseInt(document.getElementById('duree').value) || null;
+
+    setProgress(true, 'Upload PDF…', 10);
+    toast('');
+
+    try {
+      // ── 1. Upload PDF
+      const slug = titre.toLowerCase()
+        .replace(/[^a-z0-9]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+      const ts = Date.now();
+      const fileName = `${slug}-${ts}.pdf`;
+
+      const uploadRes = await fetch(
+        `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${fileName}`,
+        {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON,
+            'Authorization': `Bearer ${SUPABASE_ANON}`,
+            'Content-Type': 'application/pdf',
+            'x-upsert': 'false'
+          },
+          body: selectedFile
+        }
+      );
+
+      if (!uploadRes.ok) {
+        const err = await uploadRes.json().catch(() => ({}));
+        throw new Error(`Upload Storage : ${uploadRes.status} — ${err.message || 'erreur inconnue'}`);
+      }
+
+      setProgress(true, 'Enregistrement en base…', 65);
+
+      // ── 2. Build pdf_url
+      const pdf_url = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${fileName}`;
+
+      // ── 3. INSERT programmes_pedagogiques
+      const insertRes = await fetch(
+        `${SUPABASE_URL}/rest/v1/programmes_pedagogiques`,
+        {
+          method: 'POST',
+          headers: {
+            ...headers,
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify({
+            organisme_id,
+            titre,
+            objectifs,
+            duree_totale_cible,
+            pdf_url,
+            statut: 'recu'
+          })
+        }
+      );
+
+      if (!insertRes.ok) {
+        const err = await insertRes.json().catch(() => ({}));
+        throw new Error(`Insert DB : ${insertRes.status} — ${JSON.stringify(err)}`);
+      }
+
+      const inserted = await insertRes.json();
+      const id = Array.isArray(inserted) ? inserted[0]?.id : inserted?.id;
+
+      setProgress(true, 'Transmission VID_01…', 90);
+
+      // Petite pause visuelle
+      await new Promise(r => setTimeout(r, 600));
+      setProgress(false);
+
+      toast('success',
+        '✅ Programme transmis',
+        `"${titre}" enregistré en base.${id ? `\nID : ${id}` : ''}\nVID_01 se déclenche automatiquement via le webhook Supabase.`
+      );
+
+      // Reset formulaire
+      setTimeout(() => resetForm(), 3000);
+
+    } catch (err) {
+      setProgress(false);
+      toast('error', '❌ Erreur', err.message);
+      btn.disabled = false;
+      console.error(err);
+    }
+  });
+
+  // ─────────────────────────────────────────
+  // HELPERS
+  // ─────────────────────────────────────────
+  function setProgress(show, label='', pct=0) {
+    const wrap  = document.getElementById('progressWrap');
+    const lbl   = document.getElementById('progressLabel');
+    const pctEl = document.getElementById('progressPct');
+    const fill  = document.getElementById('progressFill');
+    if (show) {
+      wrap.classList.add('visible');
+      lbl.textContent  = label;
+      pctEl.textContent = pct + '%';
+      fill.style.width  = pct + '%';
+    } else {
+      wrap.classList.remove('visible');
+      fill.style.width = '0%';
+    }
+  }
+
+  function toast(type, title='', body='') {
+    const el = document.getElementById('toast');
+    el.className = 'toast';
+    if (!type) { el.style.display = 'none'; return; }
+    el.className = `toast ${type}`;
+    el.style.display = 'block';
+    el.innerHTML = (title ? `<strong>${title}</strong>` : '') +
+      body.replace(/\n/g, '<br>');
+  }
+
+  function resetForm() {
+    document.getElementById('titre').value = '';
+    document.getElementById('objectifs').value = '';
+    document.getElementById('duree').value = '';
+    document.getElementById('organisme_id').value = '';
+    selectedFile = null;
+    fileInput.value = '';
+    zone.style.display = 'block';
+    fileSelected.style.display = 'none';
+    toast('');
+    checkForm();
+  }
+</script>
+
+</body>
+</html>
